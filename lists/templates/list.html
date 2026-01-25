@@ -3,12 +3,10 @@
     <body>
         <h1>Your To-Do list</h1>
         <form method="POST" action="/lists/{{ list.id }}/add_item"> <input name="item_text" id="id_new_item" placeholder="Enter a to-do item" />
-            {% csrf_token %}
-        </form>
-        <h3>Priority list</h3>
-        <table id="id_list_table"> {% for item in list.item_set.all %}
-                <tr><td>{{ forloop.counter }}: {{ item.text }}</td></tr>
-            {% endfor %}
-        </table>
+            {% for item in list.item_set.all %}
+  <tr>
+    <td>{{ forloop.counter }}: {{ item.text }} (Priority: {{ item.priority }})</td>
+  </tr>
+{% endfor %}
     </body>
 </html>
