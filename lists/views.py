@@ -11,7 +11,7 @@ def view_list(request, list_id):
 def new_list(request):
     new_list_ = List.objects.create()
     Item.objects.create(text=request.POST['item_text'], list=new_list_)
-    return redirect(f'/lists/{new_list_.id}/') # Redirect ไปหน้าที่มีเลข ID
+    return redirect(f'/lists/{new_list_.id}/') 
 
 def add_item(request, list_id):
     list_ = List.objects.get(id=list_id)

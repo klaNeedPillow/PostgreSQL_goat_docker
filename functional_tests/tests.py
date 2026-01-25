@@ -2,9 +2,8 @@ from django.test import LiveServerTestCase
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
-from selenium.common.exceptions import WebDriverException, NoSuchElementException
+from selenium.common.exceptions import WebDriverException, NoSuchElementException # ต้องมีตัวนี้
 import time
-from selenium.common.exceptions import WebDriverException, NoSuchElementException # เพิ่มตัวนี้เข้าไป
 
 class NewVisitorTest(LiveServerTestCase):
     def setUp(self):
