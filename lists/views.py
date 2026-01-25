@@ -9,11 +9,19 @@ def view_list(request, list_id):
     return render(request, 'list.html', {'list': list_}) # ต้องเป็น list.html
 
 def new_list(request):
-    new_list_ = List.objects.create()
-    Item.objects.create(text=request.POST['item_text'], list=new_list_)
-    return redirect(f'/lists/{new_list_.id}/') 
+    list_ = List.objects.create()
+    Item.objects.create(
+        text=request.POST['item_text'], 
+        priority=request.POST['item_priority'], # เพิ่มบรรทัดนี้
+        list=list_
+    )
+    return redirect(f'/lists/{list_.id}/')
 
 def add_item(request, list_id):
     list_ = List.objects.get(id=list_id)
-    Item.objects.create(text=request.POST['item_text'], list=list_)
-    return redirect(f'/lists/{list_.id}/')
+    Item.objects.create(
+        text=request.POST['item_text'], 
+        priority=request.POST['item_priority'], # เพิ่มบรรทัดนี้
+        list=list_
+    )
+    return redirect(f'/lists/{list_id}/')
