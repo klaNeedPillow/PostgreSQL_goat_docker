@@ -6,8 +6,7 @@
 
 {% block table %}
     <table id="id_list_table">
-        {% for item in list.item_set.all %}
-            <tr>
+        {% for item in items %}  <tr>
                 <td>{{ forloop.counter }}: {{ item.text }} (Priority: {{ item.priority }})</td>
             </tr>
         {% endfor %}
