@@ -76,8 +76,12 @@ WSGI_APPLICATION = 'superlists.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'superlists',           
+        'USER': 'postgres',         
+        'PASSWORD': '123456',
+        'HOST': 'db',
+        'PORT': '5432',
     }
 }
 
@@ -116,7 +120,14 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/4.2/howto/static-files/
 
-STATIC_URL = 'static/'
+import os
+# ...
+STATIC_URL = '/static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'static')
+# เพิ่มเพื่อให้ Django รู้ว่าไฟล์ static ของเราอยู่ที่ไหนในแอป
+STATICFILES_DIRS = [
+    os.path.join(BASE_DIR, 'lists', 'static'),
+]
 
 
 # Default primary key field type

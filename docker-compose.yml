@@ -1,0 +1,23 @@
+version: '3.8'
+
+  # docker-compose.yml
+services:
+  db:
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=superlists
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=123456
+  web:
+    build: .
+    # เพิ่มคำสั่งให้นอนรอ 5 วินาทีก่อนเริ่มรัน Django
+    command: >
+      sh -c "sleep 5 && 
+             /virtualenv/bin/python manage.py migrate && 
+             /virtualenv/bin/python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./src:/src/src
+    ports:
+      - "8888:8000"
+    depends_on:
+      - db
