@@ -74,15 +74,17 @@ WSGI_APPLICATION = 'superlists.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/4.2/ref/settings/#databases
 
+import os
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'superlists',           
-        'USER': 'postgres',         
-        'PASSWORD': '123456',
-        'HOST': 'db',
-        'PORT': '5432',
+        'NAME': os.getenv('DB_NAME', 'superlists'),
+        'USER': os.getenv('DB_USER', 'postgres'),
+        'PASSWORD': os.getenv('DB_PASSWORD', '123456'),
+        'HOST': os.getenv('DB_HOST', 'db'), # ถ้าไม่มี Environment จะใช้ 'db' (สำหรับ Docker local)
+        'PORT': os.getenv('DB_PORT', '5432'),
     }
+}
 }
 
 
